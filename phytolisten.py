@@ -159,11 +159,18 @@ def analyze(plant: tuple[int, np.ndarray], control: tuple[int, np.ndarray] | Non
             reference: tuple[int, np.ndarray] | None = None, spacing_m: float = 0.5,
             sync_error_s: float = 0.002, k: float = 10.0, align: bool = False) -> dict:
     """Detect plant-band clicks, then drop any heard on the control (same band) or matched by an
-    audible event on the reference microphone. Returns counts and the three event lists."""
+    audible event on the reference microphone. Returns counts and the three event lists.
+
+    With align=True the control and the reference microphone are each lined up on the start tap.
+    The tap reaches the nearest microphone first, so the measured offset can carry up to
+    spacing / speed of sound of travel time; the window is widened by that much so a later sound
+    from the other side is still caught wherever the tap was made."""
     rate, x = plant
     duration_h = len(x) / rate / 3600
     clicks = detect(x, rate, PLANT_BAND, k)
     window = coincidence_window(spacing_m, sync_error_s)
+    if align:
+        window += spacing_m / SPEED_OF_SOUND
     out = {"duration_h": duration_h, "window_ms": window * 1e3, "detected": len(clicks)}
     kept, by_control, by_room = clicks, [], []
     if control is not None:
@@ -173,7 +180,8 @@ def analyze(plant: tuple[int, np.ndarray], control: tuple[int, np.ndarray] | Non
         out["control_events"] = len(ctl)
     if reference is not None:
         room = detect(reference[1], reference[0], ROOM_BAND, k)
-        kept, by_room = remove_coincident(kept, room, window)
+        off_room = clock_offset(clicks, room) if align else 0.0
+        kept, by_room = remove_coincident(kept, room, window, off_room)
         out["room_events"] = len(room)
     out.update(kept=len(kept), removed_by_control=len(by_control), removed_by_room=len(by_room),
                clicks_per_hour=len(kept) / duration_h if duration_h else 0.0,
@@ -187,9 +195,14 @@ def time_expand(signal: np.ndarray, rate: int, centre_s: float, factor: int = 10
     click plays at 5 kHz and lasts factor times longer. Nothing is resampled."""
     if factor < 1:
         raise ValueError("factor must be 1 or more")
+    if half_ms <= 0:
+        raise ValueError("half_ms must be more than 0")
+    length_s = len(signal) / rate
+    if not 0 <= centre_s <= length_s:
+        raise ValueError(f"time {centre_s} s is outside the recording (0 to {length_s:.3f} s)")
     i = int(centre_s * rate)
-    h = int(half_ms * 1e-3 * rate)
-    return rate // factor, signal[max(0, i - h):i + h]
+    h = max(1, int(half_ms * 1e-3 * rate))
+    return rate // factor, signal[max(0, i - h):min(len(signal), i + h)]
 
 
 # ---------------------------------------------------------------- study helpers
@@ -244,7 +257,7 @@ def _main(argv: list[str]) -> int:
     a.add_argument("--spacing", type=float, default=0.5, help="largest microphone spacing, m")
     a.add_argument("--sync-ms", type=float, default=2.0, help="clock error between channels, ms")
     a.add_argument("--k", type=float, default=10.0, help="threshold in robust spreads")
-    a.add_argument("--align", action="store_true", help="line channels up on a tap at the start")
+    a.add_argument("--align", action="store_true", help="line every channel up on a tap at the start (widens the window by spacing / speed of sound)")
     a.add_argument("--out", help="write kept and removed events to this CSV")
     e = sub.add_parser("expand")
     e.add_argument("wav")
@@ -287,4 +300,7 @@ def _main(argv: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(_main(sys.argv[1:]))
+    try:
+        sys.exit(_main(sys.argv[1:]))
+    except ValueError as err:
+        sys.exit(f"error: {err}")

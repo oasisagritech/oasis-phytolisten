@@ -21,7 +21,7 @@ This repeats the core of Khait et al. (2023) with low-cost parts. It does not te
 | --- | --- | --- |
 | Clicks | AudioMoth USB Microphone at 384 kS/s, 16-bit WAV | Continuous during recording hours |
 | Room sounds | Audible-range USB microphone outside the pots, 48 kS/s | Same hours |
-| Alignment | One sharp tap heard by every microphone at the start of each session | Each session |
+| Alignment | One sharp tap heard by every microphone at the start of each session, made at the middle of the bench, about the same distance from every microphone. Run `analyze` with `--align`, which lines the control and room microphones up on it | Each session |
 | Soil water | Pot weight on a balance (gravimetric), plus one substrate sample dried per batch to set the dry weight | Daily at the same hour |
 | Air | Temperature and humidity (SHT45) for vapour pressure deficit | Logged with the audio |
 | Plant state | Photo of each plant from a fixed position; first visible wilting noted by an observer who does not see the click counts | Daily |
@@ -32,7 +32,7 @@ Drought labels come from pot weight, not a fixed soil-moisture percentage. In th
 
 1. Check every ultrasonic microphone with a repeatable broadband click at a fixed distance. Archive the recordings and the gain settings.
 2. Record 24 hours with empty pots only. The kept click rate after subtraction is the false-click rate of the bench.
-3. Tap the bench and the box at several points and confirm the coincidence window removes the taps on every channel. Set the window with `--spacing` equal to the largest distance between microphones and `--sync-ms` from the measured clock drift over a session.
+3. Tap the bench and the box at several points and confirm the coincidence window removes the taps on every channel. Set the window with `--spacing` equal to the largest distance between microphones and `--sync-ms` from the measured clock drift over a session. With `--align` the window is widened by the travel time across that spacing, because a tap made off centre reaches one microphone first and that delay ends up in the measured clock offset.
 
 ## Primary endpoint
 
