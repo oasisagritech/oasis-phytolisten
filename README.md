@@ -58,7 +58,9 @@ Earlier design notes describe a larger platform: a stem-contact pod, an audible 
 
 ## Cite
 
-Citation metadata is in [CITATION.cff](CITATION.cff). A DOI will be added when the first release is archived on Zenodo.
+Haddad H. (2026). PhytoListen v0.1.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.25407630
+
+This DOI always resolves to the latest archived version.
 
 ## Licensing
 
