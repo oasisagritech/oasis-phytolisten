@@ -58,7 +58,7 @@ Earlier design notes describe a larger platform: a stem-contact pod, an audible 
 
 ## Cite
 
-Haddad H. (2026). PhytoListen v0.1.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.25407630
+Haddad H. (2026). PhytoListen v0.1.1 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.25407630
 
 This DOI always resolves to the latest archived version.
 
