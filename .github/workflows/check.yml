@@ -1,0 +1,17 @@
+name: Check research kit
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - run: python -m unittest -v
+      - run: python synth.py synthetic
+      - run: python phytolisten.py analyze --plant synthetic/plant.wav --control synthetic/control.wav --reference synthetic/room.wav --spacing 0.5 --sync-ms 0
+      - run: python phytolisten.py summarize example-hourly.csv

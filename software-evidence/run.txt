@@ -1,0 +1,108 @@
+PhytoListen software checks, 2026-12-19T06:03Z
+Python 3.13.18, NumPy 2.5.3
+
+$ python -m unittest -v
+test_a_window_too_narrow_for_the_spacing_lets_knocks_through (test_phytolisten.Detection.test_a_window_too_narrow_for_the_spacing_lets_knocks_through) ... ok
+test_clock_offset_is_recovered_from_a_shared_tap (test_phytolisten.Detection.test_clock_offset_is_recovered_from_a_shared_tap) ... ok
+test_control_removes_knocks_and_keeps_clicks (test_phytolisten.Detection.test_control_removes_knocks_and_keeps_clicks) ... ok
+test_finds_every_synthetic_click (test_phytolisten.Detection.test_finds_every_synthetic_click) ... ok
+test_peak_frequency_is_near_the_burst (test_phytolisten.Detection.test_peak_frequency_is_near_the_burst) ... ok
+test_reference_microphone_alone_removes_knocks (test_phytolisten.Detection.test_reference_microphone_alone_removes_knocks) ... ok
+test_without_control_the_knocks_are_counted (test_phytolisten.Detection.test_without_control_the_knocks_are_counted) ... ok
+test_band_above_nyquist_is_refused (test_phytolisten.Rules.test_band_above_nyquist_is_refused) ... ok
+test_silence_gives_no_events (test_phytolisten.Rules.test_silence_gives_no_events) ... ok
+test_time_expansion_lowers_the_rate_tenfold (test_phytolisten.Rules.test_time_expansion_lowers_the_rate_tenfold) ... ok
+test_wav_round_trip (test_phytolisten.Rules.test_wav_round_trip) ... ok
+test_window_grows_with_spacing (test_phytolisten.Rules.test_window_grows_with_spacing) ... ok
+test_allocation_is_balanced_and_repeatable (test_phytolisten.Study.test_allocation_is_balanced_and_repeatable) ... ok
+test_command_line_on_synthetic_files (test_phytolisten.Study.test_command_line_on_synthetic_files) ... ok
+test_example_hourly_file_summarizes (test_phytolisten.Study.test_example_hourly_file_summarizes) ... ok
+test_summary_pools_each_pot_first (test_phytolisten.Study.test_summary_pools_each_pot_first) ... ok
+test_summary_rejects_bad_rows (test_phytolisten.Study.test_summary_rejects_bad_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 10.605s
+
+OK
+
+$ python synth.py synthetic
+wrote synthetic recordings to synthetic
+$ python phytolisten.py analyze --plant synthetic/plant.wav --control synthetic/control.wav --reference synthetic/room.wav --spacing 0.5 --sync-ms 0
+{
+  "duration_h": 0.005555555555555556,
+  "window_ms": 3.457725947521866,
+  "detected": 16,
+  "control_events": 5,
+  "room_events": 7,
+  "kept": 11,
+  "removed_by_control": 5,
+  "removed_by_room": 0,
+  "clicks_per_hour": 1980.0
+}
+$ cat synthetic/truth.json
+{
+  "click_times": [
+    1.540702980834754,
+    4.277395557641091,
+    5.390562559136083,
+    7.075812960067933,
+    7.099863747346545,
+    7.426880566710774,
+    8.459979705475881,
+    13.853966584754136,
+    14.653930793701772,
+    16.40196771141469,
+    18.71552499486424
+  ],
+  "knock_times": [
+    0.5,
+    3.3763625400967676,
+    5.058676602454639,
+    6.583038537665612,
+    11.59185963019639
+  ],
+  "spacing_m": 0.5
+}
+$ seed sweep (15 synthetic sessions)
+seed  1: true clicks 12, detected 17, kept 12, removed by control 5, by room 0
+seed  2: true clicks 11, detected 16, kept 11, removed by control 5, by room 0
+seed  3: true clicks 12, detected 17, kept 12, removed by control 5, by room 0
+seed  4: true clicks 12, detected 17, kept 12, removed by control 5, by room 0
+seed  5: true clicks 12, detected 17, kept 12, removed by control 5, by room 0
+seed  6: true clicks 11, detected 16, kept 11, removed by control 5, by room 0
+seed  7: true clicks 11, detected 16, kept 11, removed by control 5, by room 0
+seed  8: true clicks 11, detected 16, kept 11, removed by control 5, by room 0
+seed  9: true clicks 12, detected 17, kept 12, removed by control 5, by room 0
+seed 10: true clicks 12, detected 17, kept 12, removed by control 5, by room 0
+seed 11: true clicks 12, detected 17, kept 12, removed by control 5, by room 0
+seed 12: true clicks 11, detected 16, kept 11, removed by control 5, by room 0
+seed 13: true clicks 12, detected 17, kept 12, removed by control 5, by room 0
+seed 14: true clicks 11, detected 16, kept 11, removed by control 5, by room 0
+seed 15: true clicks 11, detected 16, kept 11, removed by control 5, by room 0
+$ python phytolisten.py summarize example-hourly.csv
+{
+  "watered": {
+    "pots": 2,
+    "mean_clicks_per_hour": 0.041666666666666664,
+    "min": 0.0,
+    "max": 0.08333333333333333
+  },
+  "drought": {
+    "pots": 2,
+    "mean_clicks_per_hour": 0.9583333333333334,
+    "min": 0.75,
+    "max": 1.1666666666666667
+  },
+  "cut": {
+    "pots": 2,
+    "mean_clicks_per_hour": 2.5,
+    "min": 2.0,
+    "max": 3.0
+  },
+  "empty-pot": {
+    "pots": 2,
+    "mean_clicks_per_hour": 0.0,
+    "min": 0.0,
+    "max": 0.0
+  }
+}

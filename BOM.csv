@@ -1,0 +1,12 @@
+variant,ref,part,spec,qty,unit_usd_low,unit_usd_high,source
+bench,MIC1,AudioMoth USB Microphone,"Full-spectrum USB microphone, records up to 384 kS/s; one per pot (watered, drought, cut, empty pot)",4,79.99,79.99,"https://groupgets.com/products/audiomoth-usb-microphone (US$79.99, out of stock on 19 Dec 2026)"
+bench,MIC2,Room reference microphone,"Class-compliant USB microphone, 48 kS/s, audible band",1,,,Local quote; any USB microphone the host recognizes
+bench,HOST,Raspberry Pi 5 4 GB,Records and analyses the four channels,1,110.00,110.00,"https://www.pishop.us/product/raspberry-pi-5-4gb/ (listed 19 Dec 2026, no add-to-cart shown)"
+bench,PSU,Official Raspberry Pi 27 W USB-C power supply (US plug),,1,12.95,12.95,https://www.pishop.us/product/raspberry-pi-27w-usb-c-power-supply-white-us/
+bench,SD,Official Raspberry Pi 32 GB microSD card,,1,19.95,19.95,https://www.pishop.us/product/raspberry-pi-sd-card-32gb/
+bench,HUB,Powered USB 3 hub,"Four ports, own power supply, so the microphones do not draw from the Pi",1,,,Local quote
+bench,ENV,Adafruit SHT45 temperature and humidity breakout (5665),"±0.1 °C, ±1.0 %RH typical; for vapour pressure deficit",1,12.50,12.50,"https://www.adafruit.com/product/5665 (US$12.50 on a stored copy of the page, Oct 2026)"
+bench,BAL,Bench balance,"At least 5 kg capacity, 1 g resolution, for pot weights",1,,,Local quote
+bench,BOX,Foam-lined recording box,"Room for 4 pots, each microphone 10 cm from its stem",1,,,Local build; acoustic foam and a lidded box
+bench,POT,Pots and substrate,"4 pots per block, same substrate, one spare",1,,,Local nursery
+bench,PLANT,Tomato seedlings,"One cultivar, same age",1,,,Local nursery

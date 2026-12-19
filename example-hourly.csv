@@ -1,0 +1,9 @@
+pot_id,treatment,kept_clicks,hours
+B1-watered,watered,0,12
+B1-drought,drought,9,12
+B1-cut,cut,4,2
+B1-empty-pot,empty-pot,0,12
+B2-watered,watered,1,12
+B2-drought,drought,14,12
+B2-cut,cut,6,2
+B2-empty-pot,empty-pot,0,12
