@@ -64,6 +64,31 @@ class Detection(unittest.TestCase):
         off = pl.clock_offset(plant_ev, shifted)
         self.assertAlmostEqual(off, -0.25 - self.s["spacing_m"] / pl.SPEED_OF_SOUND, delta=0.002)
 
+    def test_align_also_lines_up_the_room_microphone(self):
+        # the room microphone is a separate USB device: its recording can start 0.25 s late
+        room = self.s["room"]
+        late = np.concatenate([np.zeros(int(0.25 * synth.ROOM_RATE)), room])[:len(room)]
+        res = pl.analyze(self.plant, reference=(synth.ROOM_RATE, late), spacing_m=self.s["spacing_m"],
+                         sync_error_s=0.0, align=True)
+        self.assertEqual(res["kept"], len(self.s["click_times"]))
+        self.assertEqual(matched(res["events"]["kept"], self.s["knock_times"], tol=0.01), 0)
+
+    def test_align_allows_for_a_tap_closer_to_one_microphone(self):
+        # tap beside the plant microphone, later knock beside the control, 1.5 m apart:
+        # the measured offset carries the tap's travel time, so the knock arrives up to 2 x d/c apart
+        rng = np.random.default_rng(1)
+        d, n = 1.5, synth.RATE * 10
+        lag = d / pl.SPEED_OF_SOUND
+        plant, control = 0.004 * rng.standard_normal(n), 0.004 * rng.standard_normal(n)
+
+        def put(arr, t, amp, ms):
+            k = synth.knock(rng, synth.RATE, amp, ms)
+            arr[int(t * synth.RATE):int(t * synth.RATE) + len(k)] += k
+        put(plant, 0.5, 0.9, 1.0); put(control, 0.5 + lag, 0.9, 1.0)      # tap
+        put(control, 5.0, 0.3, 1.0); put(plant, 5.0 + lag, 0.3, 1.0)      # knock
+        res = pl.analyze((synth.RATE, plant), (synth.RATE, control), spacing_m=d, sync_error_s=0.0, align=True)
+        self.assertEqual(res["kept"], 0)
+
 
 class Rules(unittest.TestCase):
     def test_window_grows_with_spacing(self):
@@ -88,6 +113,16 @@ class Rules(unittest.TestCase):
         rate, clip = pl.time_expand(x, 384_000, 0.5)
         self.assertEqual(rate, 38_400)
         self.assertEqual(len(clip), 7_680)   # 20 ms of samples, now played over 200 ms
+
+    def test_time_expansion_refuses_a_time_outside_the_file(self):
+        x = np.zeros(384_000)   # 1 s
+        for bad in (-0.5, 1.5, 99.0):
+            with self.assertRaises(ValueError):
+                pl.time_expand(x, 384_000, bad)
+        with self.assertRaises(ValueError):
+            pl.time_expand(x, 384_000, 0.5, half_ms=0)
+        rate, clip = pl.time_expand(x, 384_000, 0.0)   # at the very start: the clip is cut short, not wrapped
+        self.assertEqual(len(clip), 3_840)
 
     def test_wav_round_trip(self):
         x = 0.5 * np.sin(np.linspace(0, 100, 4800))
