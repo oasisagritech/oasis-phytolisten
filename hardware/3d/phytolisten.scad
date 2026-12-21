@@ -1,8 +1,8 @@
 // PhytoListen: one microphone stand and a 100 mm distance guide
 // CAD drafted and rendered to STL. Not sliced or printed. Licence: CERN-OHL-P-2.0.
 // Holds one AudioMoth USB Microphone in front of a potted stem. Print four stands (watered, drought,
-// cut, empty pot) and one guide. The board is sold as 35 x 40 mm; its thickness, microphone hole and USB
-// socket positions are NOT published, so measure yours and edit the three board values before printing.
+// cut, empty pot) and one guide. The board is 35 x 40 mm. The maker publishes no board drawing: part
+// positions here are read from product photos and the thickness is assumed, so measure yours before printing.
 include <oasis_lib.scad>
 part = "all";  // "all" or one of: base, arm, mic-holder, distance-guide
 
@@ -13,12 +13,12 @@ rod     = 8;       // upright rod, 8 mm, about 300 mm long
 
 grip  = 1.2;       // how far each rail covers the board edge
 slotw = board_w + 0.5;
-ledge = 7;         // board back face above the bed: 3 mm frame + 4 mm for parts on the back
+ledge = 9;         // board back face above the bed: 3 mm frame + 6 mm for the 4.3 mm headphone socket
 slot  = board_t + 0.4;
 lip   = 1.6;
 rail  = 3;
 hw    = slotw + 2*rail;          // 41.5
-hd    = ledge + slot + lip;      // 10.6
+hd    = ledge + slot + lip;      // 12.6
 hh    = 3 + board_h + 1;         // 44
 pivot_y = -11;                   // tilt screw, below the holder
 target  = 100;                   // microphone board face to stem
@@ -73,6 +73,7 @@ module mic_holder() {
         translate([rail + grip, 3 + 8, -1]) cube([slotw - 2*grip, hh - 11 - 6, hd + 2]);   // window
         translate([rail + grip, 3, 3]) cube([slotw - 2*grip, hh, hd]);                       // room behind the board
         translate([rail, 3, ledge]) cube([slotw, hh, slot]);                               // board slot
+        translate([rail + slotw - 6, 3 + 12, 3]) cube([6, hh, hd - 3 - slot - lip + eps]);      // clears the slide switch and lights
         translate([rail + 8, -1, 3]) cube([slotw - 16, 5, hd]);                            // gap between the end stops
       }
       hull() {                                                                              // tilt lug
@@ -123,4 +124,20 @@ if (part == "assembled") assembled();
 if (part == "clash") for (t=[-30, 0, 30]) intersection() {     // must be empty: arm against holder
   translate([30, 40, 120]) rotate(180) arm();
   translate([90, 40, 127]) rotate([0, t, 0]) rotate([90, 0, 90]) translate([-hw/2, -pivot_y, -5]) mic_holder();
+}
+
+// Board envelope read from the maker's straight-on product photos (35 x 40 mm at one scale both ways), plus
+// a 4.3 mm tall headphone socket. Used only to check that the board slides in; not a printed part.
+module board_envelope() {
+  t = board_t;
+  cube([board_w, board_h, t]);
+  translate([2, 2, -2.2]) cube([28, 36, 2.3]);              // small parts and processor
+  translate([29.8, 13.5, -2.5]) cube([5.2, 13, 2.6]);       // slide switch
+  translate([31.5, 28, -1.2]) cube([3.4, 6, 1.3]);          // two lights
+  translate([18.9, 26, -4.3]) cube([9.6, 15, 4.4]);         // headphone socket
+  translate([8.4, 33.5, -3]) cube([7.6, 6, 3.1]);           // Micro-USB socket
+}
+if (part == "board-clash") intersection() {                  // must be empty: board sliding into the holder
+  mic_holder();
+  for (s=[0:4:44]) translate([rail + 0.25, 3 + 0.02 + s, ledge + 0.2]) board_envelope();
 }

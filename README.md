@@ -20,7 +20,7 @@ Concept. The analysis software runs on synthetic recordings and passes its tests
 
 ## Assemble the first bench
 
-Parts are in [BOM.csv](BOM.csv), with the supplier and the date each price was read. About $475 for the priced parts (four ultrasonic microphones, the Pi and its supply and card, the climate sensor), before freight, tax and the quoted items (room microphone, powered USB hub, balance, enclosure, stand rods and screws, printing, pots and seedlings). Prices are planning figures, not quotes. The AudioMoth USB Microphone was sold out at its US distributor on 19 December 2026.
+Parts are in [BOM.csv](BOM.csv), with the supplier and the date each price was read. About $487 for the priced parts (four ultrasonic microphones and their cables, the Pi and its supply and card, the climate sensor), before freight, tax and the quoted items (room microphone, powered USB hub, balance, enclosure, stand rods and screws, printing, pots and seedlings). Prices are planning figures, not quotes. The AudioMoth USB Microphone was still sold out at its US distributor on 21 December 2026, and no Canadian seller was found. The same shop had the larger AudioMoth Dev board in stock ($89.99, same microphone part, up to 384 kS/s); it would need the maker's USB microphone firmware, which we have not tested on it, and it does not fit the printed holder.
 
 Before any plant work, check each ultrasonic microphone with a repeatable broadband click (for example a 0.5 mm pencil lead broken against a hard surface at a fixed distance) and keep the recordings. Two low-cost MEMS microphones named in early notes are rated only to 10–20 kHz, so do not substitute a microphone without this check.
 

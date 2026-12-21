@@ -20,13 +20,13 @@
     ]
   },
   "mic-holder": {
-    "volume": 6751.2,
+    "volume": 7352.4,
     "bed_area": 940.8,
     "overhang": 151.0,
     "size": [
       41.5,
       60.0,
-      10.6
+      12.6
     ]
   },
   "distance-guide": {
