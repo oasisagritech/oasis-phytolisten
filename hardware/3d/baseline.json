@@ -1,0 +1,42 @@
+{
+  "base": {
+    "volume": 55543.2,
+    "bed_area": 8468.0,
+    "overhang": 18.4,
+    "size": [
+      110.0,
+      80.0,
+      34.45
+    ]
+  },
+  "arm": {
+    "volume": 12015.3,
+    "bed_area": 880.6,
+    "overhang": 72.9,
+    "size": [
+      81.0,
+      16.4,
+      14.0
+    ]
+  },
+  "mic-holder": {
+    "volume": 6751.2,
+    "bed_area": 940.8,
+    "overhang": 151.0,
+    "size": [
+      41.5,
+      60.0,
+      10.6
+    ]
+  },
+  "distance-guide": {
+    "volume": 3365.4,
+    "bed_area": 1121.8,
+    "overhang": 0.0,
+    "size": [
+      41.5,
+      104.0,
+      3.0
+    ]
+  }
+}

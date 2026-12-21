@@ -20,9 +20,13 @@ Concept. The analysis software runs on synthetic recordings and passes its tests
 
 ## Assemble the first bench
 
-Parts are in [BOM.csv](BOM.csv), with the supplier and the date each price was read. About $475 for the priced parts (four ultrasonic microphones, the Pi and its supply and card, the climate sensor), before freight, tax and the quoted items (room microphone, powered USB hub, balance, enclosure, pots and seedlings). Prices are planning figures, not quotes. The AudioMoth USB Microphone was sold out at its US distributor on 19 December 2026.
+Parts are in [BOM.csv](BOM.csv), with the supplier and the date each price was read. About $475 for the priced parts (four ultrasonic microphones, the Pi and its supply and card, the climate sensor), before freight, tax and the quoted items (room microphone, powered USB hub, balance, enclosure, stand rods and screws, printing, pots and seedlings). Prices are planning figures, not quotes. The AudioMoth USB Microphone was sold out at its US distributor on 19 December 2026.
 
 Before any plant work, check each ultrasonic microphone with a repeatable broadband click (for example a 0.5 mm pencil lead broken against a hard surface at a fixed distance) and keep the recordings. Two low-cost MEMS microphones named in early notes are rated only to 10–20 kHz, so do not substitute a microphone without this check.
+
+## 3D-printable parts
+
+A microphone stand (print four) and a 100 mm distance guide: OpenSCAD source and STL files are in [`hardware/3d/`](https://github.com/oasisagritech/oasis-phytolisten/tree/main/hardware/3d). [Turn them in 3D](https://oasisagritech.org/designs/phytolisten/). CAD only: not yet sliced, printed or fit-checked.
 
 ## Run the software
 
@@ -65,7 +69,7 @@ This DOI always resolves to the latest archived version.
 ## Licensing
 
 - Software: MIT, see [LICENSE](LICENSE).
-- Hardware design (the parts list in [BOM.csv](BOM.csv)): CERN Open Hardware Licence Version 2, Permissive (CERN-OHL-P-2.0), see [LICENSE-HARDWARE.txt](LICENSE-HARDWARE.txt).
+- Hardware design (the parts list in [BOM.csv](BOM.csv) and the 3D parts): CERN Open Hardware Licence Version 2, Permissive (CERN-OHL-P-2.0), see [LICENSE-HARDWARE.txt](LICENSE-HARDWARE.txt).
 - Documentation and example data (this README, the study, research notes and CSV examples): Creative Commons Attribution 4.0 (CC BY 4.0), see [LICENSE-DOCS.txt](LICENSE-DOCS.txt).
 
 Third-party publications retain their own rights.
