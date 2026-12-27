@@ -12,9 +12,9 @@ board_t = 1.6;     // bare board thickness (assumed)
 rod     = 8;       // upright rod, 8 mm, about 300 mm long
 
 grip  = 1.2;       // how far each rail covers the board edge
-slotw = board_w + 0.5;
+slotw = board_w + 0.5 + 2*mat_fit;
 ledge = 9;         // board back face above the bed: 3 mm frame + 6 mm for the 4.3 mm headphone socket
-slot  = board_t + 0.4;
+slot  = board_t + 0.4 + 2*mat_fit;
 lip   = 1.6;
 rail  = 3;
 hw    = slotw + 2*rail;          // 41.5
@@ -36,7 +36,7 @@ module base() {
         translate([0, -2, 0]) cube([a == 0 ? 46 : 24, 4, 5]);
       }
     }
-    translate([bx, 40, 4]) cylinder(d=rod + 0.3, h=40);
+    translate([bx, 40, 4]) cylinder(d=rod + 0.3 + 2*mat_fit, h=40);
     translate([bx, 40, 29]) rotate([0, -90, 0]) cylinder(d=3.4, h=20);         // M4 screw cuts its own thread
     for (p=[[100, 10], [100, 70], [10, 10], [10, 70]]) translate(p) hole(4.3, 20);
   }
@@ -53,7 +53,7 @@ module arm() {
           translate([-6, 0, 0]) cylinder(d=12, h=w);
           for (s=[-1, 1]) translate([-reach + 14, s*(gap/2 + cheek - 2), 0]) cylinder(r=2, h=w);
         }
-        translate([0, 0, -1]) cylinder(d=rod + 0.3, h=w + 2);
+        translate([0, 0, -1]) cylinder(d=rod + 0.3 + 2*mat_fit, h=w + 2);
       }
       hull() for (s=[-1, 1], x=[-reach + 14, -reach - 3]) translate([x, s*(gap/2 + cheek - 2), 0]) cylinder(r=2, h=w);
     }
@@ -103,11 +103,11 @@ module distance_guide() {
   }
 }
 
-if (part == "base") base();
-if (part == "arm") arm();
-if (part == "mic-holder") mic_holder();
-if (part == "distance-guide") distance_guide();
-if (part == "all") {
+mat_scale() if (part == "base") base();
+mat_scale() if (part == "arm") arm();
+mat_scale() if (part == "mic-holder") mic_holder();
+mat_scale() if (part == "distance-guide") distance_guide();
+mat_scale() if (part == "all") {
   base();
   translate([70, 105, 0]) arm();
   translate([125, 20, 0]) mic_holder();
@@ -120,8 +120,8 @@ module assembled(tilt=0) {
   translate([30, 40, 120]) rotate(180) arm();
   translate([90, 40, 127]) rotate([0, tilt, 0]) rotate([90, 0, 90]) translate([-hw/2, -pivot_y, -5]) mic_holder();
 }
-if (part == "assembled") assembled();
-if (part == "clash") for (t=[-30, 0, 30]) intersection() {     // must be empty: arm against holder
+mat_scale() if (part == "assembled") assembled();
+mat_scale() if (part == "clash") for (t=[-30, 0, 30]) intersection() {     // must be empty: arm against holder
   translate([30, 40, 120]) rotate(180) arm();
   translate([90, 40, 127]) rotate([0, t, 0]) rotate([90, 0, 90]) translate([-hw/2, -pivot_y, -5]) mic_holder();
 }
@@ -137,7 +137,7 @@ module board_envelope() {
   translate([18.9, 26, -4.3]) cube([9.6, 15, 4.4]);         // headphone socket
   translate([8.4, 33.5, -3]) cube([7.6, 6, 3.1]);           // Micro-USB socket
 }
-if (part == "board-clash") intersection() {                  // must be empty: board sliding into the holder
+mat_scale() if (part == "board-clash") intersection() {                  // must be empty: board sliding into the holder
   mic_holder();
   for (s=[0:4:44]) translate([rail + 0.25, 3 + 0.02 + s, ledge + 0.2]) board_envelope();
 }

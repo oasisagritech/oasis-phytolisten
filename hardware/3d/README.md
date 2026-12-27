@@ -25,6 +25,12 @@ One stand per pot: watered, drought, cut and empty pot. Each stand also needs on
 
 Plastic can reflect sound and carry knocks along the rod. Run the empty-pot and tap checks in `STUDY.md` with the stands in place, and put foam under each base.
 
+## Printing
+
+- Stage 1, bench and demo: PLA+, indoors only. It softens at about 55–60 °C: never outdoors or in a barn, and never left in a parked vehicle or closed trunk in a warm climate.
+- Stage 2, field trial, once the geometry is settled: ASA for sun and barns, or PETG for shade. Set `material_profile` to `ASA_FIELD` or `PETG_FIELD` and export again; the STL files are `PLA_BENCH`.
+- Guide: https://oasisagritech.org/designs/print-guide/
+
 3D view: https://oasisagritech.org/designs/phytolisten/
 
 **Changed 21 December 2026:** the first version of the holder did not clear the switch, the lights or the 4.3 mm tall headphone socket. Use the current `mic-holder.stl`.
