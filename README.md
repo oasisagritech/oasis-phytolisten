@@ -1,5 +1,9 @@
 # PhytoListen
 
+<a href="https://certification.oshwa.org/ca000084.html"><img src="assets/oshw-certified-CA000084-wide.svg" alt="OSHW certified open source hardware, UID CA000084" width="240"></a>
+
+Version 0.1.1 is [OSHWA-certified open source hardware](https://certification.oshwa.org/ca000084.html), ID CA000084. See [Open hardware](#open-hardware) for what that covers.
+
 **Concept (TRL 2)** · Click counter with control and room-microphone subtraction: software checked on synthetic recordings only ([checks and limits](SOFTWARE-EVIDENCE.md)). No physical build, plant recording or field trial yet.
 
 Ultrasonic microphones 10 cm from potted tomatoes count short clicks. One more ultrasonic microphone over an empty pot and an audible-range microphone in the room hear the knocks, fans and footsteps, and anything they also heard is taken out of the plants' counts.
@@ -59,6 +63,10 @@ python phytolisten.py summarize example-hourly.csv
 ## Later stages (not built)
 
 Earlier design notes describe a larger platform: a stem-contact pod, an audible sound classifier, playback of stimuli with sham trials, several plants on one network and a GPU hub. Those parts stay out of this kit until the first bench result exists. If the bench works, the next step is a stimulus trial with randomized active and sham playback, built on [Leaf Vibration](https://github.com/oasisagritech/oasis-leaf-vibration).
+
+## Open hardware
+
+Version 0.1.1 of this design was certified by the Open Source Hardware Association (OSHWA) on 28 December 2026, with the ID [CA000084](https://certification.oshwa.org/ca000084.html). The certification covers version 0.1.1 only; a later version would need its own certification and ID. It is about openness, meaning that the files here let anyone study, build, change and sell the design. It says nothing about how well the instrument works. This is still a concept: nothing has been built or recorded.
 
 ## Cite
 
