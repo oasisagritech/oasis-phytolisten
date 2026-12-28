@@ -66,6 +66,10 @@ Haddad H. (2026). PhytoListen v0.1.1 [Software]. Oasis Agritech. https://doi.org
 
 This DOI always resolves to the latest archived version.
 
+## Use of AI
+
+Much of this repository (code, designs and documentation) was produced with generative AI tools, including Anthropic's Claude, OpenAI Codex and Google Gemini, under the direction of the author. Check anything here before you rely on it. See [AI-USE.md](.github/AI-USE.md) and [how generative AI was used](https://oasisagritech.org/pricing/#ai).
+
 ## Licensing
 
 - Software: MIT, see [LICENSE](LICENSE).
@@ -73,3 +77,6 @@ This DOI always resolves to the latest archived version.
 - Documentation and example data (this README, the study, research notes and CSV examples): Creative Commons Attribution 4.0 (CC BY 4.0), see [LICENSE-DOCS.txt](LICENSE-DOCS.txt).
 
 Third-party publications retain their own rights.
+
+The [`LICENSES/`](LICENSES/) folder and [`REUSE.toml`](REUSE.toml) record which licence covers each file, in the machine-readable [REUSE](https://reuse.software/) format. Security problems: see [SECURITY.md](.github/SECURITY.md). Contributions: see [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+
