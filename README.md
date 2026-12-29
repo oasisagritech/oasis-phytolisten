@@ -68,9 +68,11 @@ Earlier design notes describe a larger platform: a stem-contact pod, an audible 
 
 Version 0.1.1 of this design was certified by the Open Source Hardware Association (OSHWA) on 28 December 2026, with the ID [CA000084](https://certification.oshwa.org/ca000084.html). The certification covers version 0.1.1 only; a later version would need its own certification and ID. It is about openness, meaning that the files here let anyone study, build, change and sell the design. It says nothing about how well the instrument works. This is still a concept: nothing has been built or recorded.
 
+**Certified files.** The certificate covers the design files as they were in this repository on 28 December 2026, at [commit 68f654a](https://github.com/oasisagritech/oasis-phytolisten/tree/68f654a574501240bc175b1110574661cd05c8c3). The v0.1.1 release archive does not contain the CAD files. Later changes, on the main branch and in later releases, are not covered by the certificate.
+
 ## Cite
 
-Haddad H. (2026). PhytoListen v0.1.1 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.25407630
+Haddad H. (2026). PhytoListen v0.2.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.25407630
 
 This DOI always resolves to the latest archived version.
 

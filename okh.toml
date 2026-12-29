@@ -9,7 +9,7 @@
 okhv = "2.4"
 name = "PhytoListen"
 repo = "https://github.com/oasisagritech/oasis-phytolisten"
-version = "0.1.1"
+version = "0.2.0"
 release = "https://doi.org/10.5281/zenodo.25407630"
 license = "MIT AND CERN-OHL-P-2.0 AND CC-BY-4.0"
 licensor = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"
